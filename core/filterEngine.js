@@ -1,5 +1,3 @@
-// This code was written by AI (Claude) and is made only for testing and learning how AI works.
-
 // Shared per-pixel filter code, used by whole-image filters (live preview + Apply)
 // and later by the filter brush.
 //

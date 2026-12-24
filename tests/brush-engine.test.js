@@ -1,5 +1,3 @@
-// This code was written by AI (Claude) and is made only for testing and learning how AI works.
-
 // Brush system: falloff, circle iteration, stroke spacing, one undo step per stroke.
 
 test('brush engine: falloff is 1 in the core, 0 at the edge, smooth between', () => {

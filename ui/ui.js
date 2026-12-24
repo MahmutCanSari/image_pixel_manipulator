@@ -1,5 +1,3 @@
-// This code was written by AI (Claude) and is made only for testing and learning how AI works.
-
 // Builds the top bar, the tool lists and the settings panel from the registry.
 // Nothing here knows about specific tools.
 const UI = {

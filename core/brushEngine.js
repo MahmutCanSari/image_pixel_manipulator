@@ -1,5 +1,3 @@
-// This code was written by AI (Claude) and is made only for testing and learning how AI works.
-
 // Shared brush code. Every brush gets Size, Strength and Hardness settings,
 // a cursor circle, smooth strokes (dabs spaced along the mouse path) and
 // one undo step per stroke.

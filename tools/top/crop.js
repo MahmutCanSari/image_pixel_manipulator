@@ -1,5 +1,3 @@
-// This code was written by AI (Claude) and is made only for testing and learning how AI works.
-
 // Crop: drag a box, adjust it with the handles, Enter or Apply to crop, Esc to cancel.
 ToolRegistry.register({
   id: 'crop',

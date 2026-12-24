@@ -1,5 +1,3 @@
-// This code was written by AI (Claude) and is made only for testing and learning how AI works.
-
 // Filter brush: paints any filter from the Filters group onto part of the image.
 // New filters show up here automatically.
 //

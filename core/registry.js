@@ -1,5 +1,3 @@
-// This code was written by AI (Claude) and is made only for testing and learning how AI works.
-
 // Central list of every tool. Each tool file calls ToolRegistry.register({...}).
 //
 // Common tool fields:

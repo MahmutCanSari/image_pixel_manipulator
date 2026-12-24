@@ -1,5 +1,3 @@
-// This code was written by AI (Claude) and is made only for testing and learning how AI works.
-
 // Runs the tests in Node: `node tests/run.js` (or `node tests/run.js grayscale` to filter).
 // Loads every non-library script from index.html into one shared context, like the
 // browser does, so each tool file is also checked to register without errors.

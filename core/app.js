@@ -1,5 +1,3 @@
-// This code was written by AI (Claude) and is made only for testing and learning how AI works.
-
 // Global editor state: the working image, the original, the preview,
 // the active tool and every tool's settings.
 //

@@ -1,5 +1,3 @@
-// This code was written by AI (Claude) and is made only for testing and learning how AI works.
-
 // Open an image: button, or drag & drop anywhere on the page.
 ToolRegistry.register({
   id: 'upload',

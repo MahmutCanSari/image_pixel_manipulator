@@ -1,5 +1,3 @@
-// This code was written by AI (Claude) and is made only for testing and learning how AI works.
-
 // Core: registry, history, view math, filter engine.
 
 test('registry: all scripts registered the top bar tools', () => {

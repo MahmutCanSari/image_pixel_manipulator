@@ -1,5 +1,3 @@
-// This code was written by AI (Claude) and is made only for testing and learning how AI works.
-
 // Grayscale filter.
 
 test('grayscale: registered as a filter', () => {

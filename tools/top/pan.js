@@ -1,5 +1,3 @@
-// This code was written by AI (Claude) and is made only for testing and learning how AI works.
-
 // Hand tool. Also used for Space-drag and middle-mouse panning with any tool.
 ToolRegistry.register({
   id: 'pan',

@@ -1,5 +1,3 @@
-// This code was written by AI (Claude) and is made only for testing and learning how AI works.
-
 // Undo/redo stacks of image snapshots: { w, h, data: Uint8ClampedArray }.
 // Pure data structure; App decides when to take snapshots.
 const History = {

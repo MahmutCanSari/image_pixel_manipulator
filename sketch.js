@@ -1,5 +1,3 @@
-// This code was written by AI (Claude) and is made only for testing and learning how AI works.
-
 // p5 entry point: sets up the canvas and draws the image, preview and tool overlay.
 // Drawing only happens when something changes (App.requestRedraw), not every frame.
 let checkerPattern = null;
