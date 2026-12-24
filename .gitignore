@@ -1,0 +1,15 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor folders
+.vscode/
+.idea/
+
+# Node (only if test tools get installed later; the app itself needs none)
+node_modules/
+npm-debug.log*
+
+# Images saved while testing the editor
+edited-image*.png

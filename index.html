@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- This code was written by AI (Claude) and is made only for testing and learning how AI works. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pixel Manipulator</title>
+    <link rel="icon" href="data:,">
+
+    <link rel="stylesheet" type="text/css" href="style.css">
+
+    <script src="libraries/p5.min.js"></script>
+    <script src="libraries/p5.sound.min.js"></script>
+  </head>
+
+  <body>
+    <header id="topbar"></header>
+
+    <aside id="sidebar">
+      <section class="tool-group">
+        <h2>Filters</h2>
+        <div class="tool-list" id="filter-list"></div>
+      </section>
+      <section class="tool-group">
+        <h2>Brushes</h2>
+        <div class="tool-list" id="brush-list"></div>
+      </section>
+      <section id="settings-panel"></section>
+    </aside>
+
+    <main id="canvas-area">
+      <div id="drop-overlay">Drop image to open</div>
+    </main>
+
+    <!-- Core: load order matters -->
+    <script src="core/registry.js"></script>
+    <script src="core/history.js"></script>
+    <script src="core/view.js"></script>
+    <script src="core/app.js"></script>
+    <script src="core/filterEngine.js"></script>
+    <script src="core/brushEngine.js"></script>
+    <script src="core/input.js"></script>
+    <script src="ui/ui.js"></script>
+
+    <!-- Top bar tools -->
+    <script src="tools/top/upload.js"></script>
+    <script src="tools/top/save.js"></script>
+    <script src="tools/top/undo.js"></script>
+    <script src="tools/top/redo.js"></script>
+    <script src="tools/top/reset.js"></script>
+    <script src="tools/top/compare.js"></script>
+    <script src="tools/top/zoom-out.js"></script>
+    <script src="tools/top/zoom-in.js"></script>
+    <script src="tools/top/pan.js"></script>
+    <script src="tools/top/crop.js"></script>
+
+    <!-- Filters (group 1): add new filter files here -->
+    <script src="tools/filters/grayscale.js"></script>
+
+    <!-- Brushes (group 2): add new brush files here -->
+    <script src="tools/brushes/filter-brush.js"></script>
+
+    <script src="sketch.js"></script>
+  </body>
+</html>
