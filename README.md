@@ -28,6 +28,7 @@ or **brushes** (they change only where you paint). Save the result as a PNG.
   - *Classic*: every channel becomes `255 - value`, like a photo negative. Red, green and blue can be switched on and off separately.
   - *Hue*: each color turns to the opposite side of the color wheel (red to cyan) while brightness and saturation stay the same (`max + min - value` per channel).
   - *Solarize*: only channels brighter than the *Threshold* are inverted, like the old darkroom effect.
+- **Sepia**: the warm brown look of old photos. Each new channel is a weighted mix of the old red, green and blue (more red, less blue). *Intensity* blends it with the original.
 
 **Brushes** (left bar, group 2): every brush has these settings:
 
@@ -143,9 +144,9 @@ each tool registers without errors. Each tool gets its own test file in `tests/`
 
 - [x] Core: layout, tool registry, auto-built UI, zoom/pan, upload/save, undo/redo, reset, compare, crop
 - [x] Filter system (live preview + Apply) and brush system
-- [x] Filters: Grayscale, Invert
+- [x] Filters: Grayscale, Invert, Sepia
 - [x] Filter brush
-- [ ] Filters: Sepia, Threshold, Brightness, Contrast, Saturation, Hue shift
+- [ ] Filters: Threshold, Brightness, Contrast, Saturation, Hue shift
 - [ ] Brushes: Mix/smudge, Glitch (pixel sort, patterns, RGB shift)
 - [ ] Keyboard shortcuts
 - [ ] Polish and performance
