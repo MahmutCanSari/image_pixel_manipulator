@@ -150,10 +150,9 @@ const UI = {
     this.settingRows = [];
     for (const s of tool.settings) {
       const row = this.makeControl(tool, s, values);
-      this.settingRows.push({ setting: s, row });
+      this.settingRows.push({ owner: tool, setting: s, row });
       panel.appendChild(row);
     }
-    this.refreshVisibility();
 
     // A tool can show another tool's settings too (the filter brush shows its filter's).
     const linked = tool.linkedTool ? tool.linkedTool() : null;
@@ -163,8 +162,13 @@ const UI = {
       sub.textContent = `${linked.name} settings`;
       panel.appendChild(sub);
       const linkedValues = App.getSettings(linked.id);
-      for (const s of linked.settings) panel.appendChild(this.makeControl(linked, s, linkedValues));
+      for (const s of linked.settings) {
+        const row = this.makeControl(linked, s, linkedValues);
+        this.settingRows.push({ owner: linked, setting: s, row });
+        panel.appendChild(row);
+      }
     }
+    this.refreshVisibility();
 
     const info = document.createElement('p');
     info.className = 'info';
@@ -190,12 +194,11 @@ const UI = {
   },
 
   // A setting can have showIf(values) -> bool, e.g. options for one brush mode only.
+  // Each row is checked against the values of the tool it belongs to
+  // (the active tool, or a linked tool such as the filter brush's filter).
   refreshVisibility() {
-    const tool = App.activeTool;
-    if (!tool) return;
-    const values = App.getSettings(tool.id);
-    for (const { setting, row } of this.settingRows || []) {
-      row.hidden = setting.showIf ? !setting.showIf(values) : false;
+    for (const { owner, setting, row } of this.settingRows || []) {
+      row.hidden = setting.showIf ? !setting.showIf(App.getSettings(owner.id)) : false;
     }
   },
 

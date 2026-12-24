@@ -24,6 +24,10 @@ or **brushes** (they change only where you paint). Save the result as a PNG.
 **Filters** (left bar, group 1): pick one and see a live preview, then press **Apply** to keep it.
 
 - **Grayscale**: methods *Luminance* (natural, weighted by how bright each color looks to the eye), *Average* and *Lightness*.
+- **Invert**, with three modes:
+  - *Classic*: every channel becomes `255 - value`, like a photo negative. Red, green and blue can be switched on and off separately.
+  - *Hue*: each color turns to the opposite side of the color wheel (red to cyan) while brightness and saturation stay the same (`max + min - value` per channel).
+  - *Solarize*: only channels brighter than the *Threshold* are inverted, like the old darkroom effect.
 
 **Brushes** (left bar, group 2): every brush has these settings:
 
@@ -95,20 +99,20 @@ with its weight (1 in the hard core, fading to 0 at the edge).
 
 ## Adding a new tool
 
-1. Create a file, e.g. `tools/filters/invert.js`:
+1. Create a file, e.g. `tools/filters/swap-red-blue.js`:
 
    ```js
    ToolRegistry.register({
-     id: 'invert',
-     name: 'Invert',
+     id: 'swap-red-blue',
+     name: 'Swap red/blue',
      group: 'filter',
-     icon: '◑',
-     order: 20,
+     icon: '⇄',
+     order: 100,
      settings: [],
      pixel(r, g, b, s, out) {
-       out[0] = 255 - r;
-       out[1] = 255 - g;
-       out[2] = 255 - b;
+       out[0] = b;
+       out[1] = g;
+       out[2] = r;
      },
    });
    ```
@@ -116,7 +120,7 @@ with its weight (1 in the hard core, fading to 0 at the edge).
 2. Add it to `index.html` in the matching section:
 
    ```html
-   <script src="tools/filters/invert.js"></script>
+   <script src="tools/filters/swap-red-blue.js"></script>
    ```
 
 That's all: the button, its settings panel, the preview, Apply and the filter brush support
@@ -139,8 +143,9 @@ each tool registers without errors. Each tool gets its own test file in `tests/`
 
 - [x] Core: layout, tool registry, auto-built UI, zoom/pan, upload/save, undo/redo, reset, compare, crop
 - [x] Filter system (live preview + Apply) and brush system
-- [x] Grayscale filter, Filter brush
-- [ ] Filters: Invert, Sepia, Threshold, Brightness, Contrast, Saturation, Hue shift
+- [x] Filters: Grayscale, Invert
+- [x] Filter brush
+- [ ] Filters: Sepia, Threshold, Brightness, Contrast, Saturation, Hue shift
 - [ ] Brushes: Mix/smudge, Glitch (pixel sort, patterns, RGB shift)
 - [ ] Keyboard shortcuts
 - [ ] Polish and performance
